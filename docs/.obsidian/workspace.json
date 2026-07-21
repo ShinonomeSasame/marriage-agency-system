@@ -8,16 +8,103 @@
         "type": "tabs",
         "children": [
           {
-            "id": "ea06b14638f38324",
+            "id": "534a5452afed4ffe",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "000_プロジェクト/010_システム概要/011_システム概要.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新規タブ"
+              "title": "011_システム概要"
+            }
+          },
+          {
+            "id": "7cc6e9cc19f6b389",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "100_要件定義/110_コアシステム/111_コアシステム.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "111_コアシステム"
+            }
+          },
+          {
+            "id": "b8b3631b6ca1e549",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "100_要件定義/120_ユーザフロー/121_全体フロー.canvas",
+                "viewState": {
+                  "x": 95.25648604634233,
+                  "y": 1904.5252111351147,
+                  "zoom": -0.976348731935355
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "121_全体フロー"
+            }
+          },
+          {
+            "id": "db70ef12d5aae8fa",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "100_要件定義/120_ユーザフロー/122_会員登録・ログインフロー.canvas",
+                "viewState": {
+                  "x": 351.0315798567679,
+                  "y": 2097.303220885723,
+                  "zoom": -0.68684211474037
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "122_会員登録・ログインフロー"
+            }
+          },
+          {
+            "id": "5b8f2214c3b71048",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "100_要件定義/120_ユーザフロー/123_顧客管理フロー.canvas",
+                "viewState": {
+                  "x": 180,
+                  "y": 1434.4715447154472,
+                  "zoom": -1.575810802351626
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "123_顧客管理フロー"
+            }
+          },
+          {
+            "id": "a8efcb0ae5a59dea",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "100_要件定義/120_ユーザフロー/124_予定管理フロー.canvas",
+                "viewState": {
+                  "x": 718.4000666625119,
+                  "y": 2034.0605206071707,
+                  "zoom": -2.5055118748520866
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "124_予定管理フロー"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -90,6 +177,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "001_要件定義/020_ユーザフロー/022_会員一覧（管理者）フロー.canvas",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -99,7 +187,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "バックリンク"
+              "title": "022_会員一覧（管理者）フローへのバックリンク"
             }
           },
           {
@@ -108,11 +196,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "001_要件定義/020_ユーザフロー/022_会員一覧（管理者）フロー.canvas",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "アウトゴーイングリンク"
+              "title": "022_会員一覧（管理者）フローからのアウトゴーイングリンク"
             }
           },
           {
@@ -150,12 +239,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "001_要件定義/020_ユーザフロー/022_会員一覧（管理者）フロー.canvas",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "アウトライン"
+              "title": "022_会員一覧（管理者）フローのアウトライン"
             }
           }
         ]
@@ -176,6 +266,26 @@
       "bases:新規ベースを作成": false
     }
   },
-  "active": "ea06b14638f38324",
-  "lastOpenFiles": []
+  "active": "7cc6e9cc19f6b389",
+  "lastOpenFiles": [
+    "100_要件定義/120_ユーザフロー/121_全体フロー.canvas",
+    "000_プロジェクト/010_システム概要/011_システム概要.md",
+    "100_要件定義/120_ユーザフロー/122_会員登録・ログインフロー.canvas",
+    "100_要件定義/110_コアシステム/111_コアシステム.md",
+    "500_資料/520_ユーザフロー/522_ユーザフロー｜顧客管理.pdf",
+    "500_資料/520_ユーザフロー",
+    "500_資料/510_体制構築MTG",
+    "100_要件定義/120_ユーザフロー/124_予定管理フロー.canvas",
+    "000_プロジェクト/010_システム概要",
+    "000_プロジェクト",
+    "100_要件定義/120_ユーザフロー/126_入会審査フロー.canvas",
+    "001_要件定義/020_ユーザフロー/026_入会審査フロー.canvas.tmp.13248.b87014cd7431",
+    "100_要件定義/120_ユーザフロー/125_相手検索フロー.canvas",
+    "001_要件定義/020_ユーザフロー/025_相手検索フロー.canvas.tmp.13248.143dd0700de8",
+    "001_要件定義/020_ユーザフロー/024_予定管理フロー.canvas.tmp.13248.88b27855c30d",
+    "001_要件定義/020_ユーザフロー/023_顧客管理フロー.canvas.tmp.13248.aa67bf294b7f",
+    "001_要件定義/020_ユーザフロー/023_顧客管理フロー.canvas.tmp.13248.636e6a301417",
+    "100_要件定義/120_ユーザフロー/123_顧客管理フロー.canvas",
+    "001_要件定義/020_ユーザフロー/021_ログインフロー 1.canvas"
+  ]
 }

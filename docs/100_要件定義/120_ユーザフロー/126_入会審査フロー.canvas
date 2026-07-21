@@ -1,0 +1,35 @@
+{
+	"nodes":[
+		{"id":"leg-title","type":"text","text":"**フローの構成要素**\n","x":-460,"y":-120,"width":920,"height":240},
+		{"id":"leg-start","type":"text","text":"**開始**","x":-440,"y":-60,"width":160,"height":160,"color":"4"},
+		{"id":"leg-end","type":"text","text":"**終了**","x":-260,"y":-60,"width":160,"height":160,"color":"1"},
+		{"id":"leg-screen","type":"text","text":"**画面／モーダル**","x":-80,"y":-60,"width":160,"height":160,"color":"5"},
+		{"id":"leg-branch","type":"text","text":"**分岐**","x":100,"y":-60,"width":160,"height":160,"color":"3"},
+		{"id":"leg-process","type":"text","text":"**処理**","x":280,"y":-60,"width":160,"height":160,"color":"6"},
+
+		{"id":"start","type":"text","text":"**開始（管理者）**","x":-80,"y":440,"width":160,"height":160,"color":"4"},
+		{"id":"inquiry","type":"text","text":"**問い合わせ受付**\n※将来的に実装予定\n仮会員登録・カウンセリング\n日設定","x":-80,"y":920,"width":160,"height":220,"color":"6"},
+		{"id":"counseling","type":"text","text":"**カウンセリング画面\n（管理者）**\n結婚観・希望条件・\n不安や相談内容をヒアリング\nしてメモを記録","x":-80,"y":1400,"width":160,"height":220,"color":"5"},
+		{"id":"docs-check","type":"text","text":"**本人確認・必要書類\n確認画面（管理者）**\n本人確認書類／学歴証明書／\n収入証明書／独身証明書／\n資格証明書／プロフィール写真","x":-80,"y":1880,"width":160,"height":240,"color":"5"},
+		{"id":"docs-branch","type":"text","text":"**書類に不備がないか**","x":-80,"y":2400,"width":160,"height":160,"color":"3"},
+		{"id":"docs-reject","type":"text","text":"**会員へ差し戻し・\n再提出を依頼**","x":420,"y":2400,"width":160,"height":160,"color":"6"},
+		{"id":"register","type":"text","text":"**本会員登録処理**\n（会員ステータス：活動中）","x":-80,"y":2880,"width":160,"height":160,"color":"6"},
+		{"id":"profile-input","type":"text","text":"**プロフィール入力画面\n（管理者）**\nヒアリング内容をもとに\n自己PR・趣味・希望条件等を入力","x":-80,"y":3360,"width":160,"height":220,"color":"5"},
+		{"id":"profile-review","type":"text","text":"**自己PR添削・写真確認**","x":-80,"y":3760,"width":160,"height":160,"color":"6"},
+		{"id":"publish-approve","type":"text","text":"**公開承認**\n検索対象として公開するか\nを承認","x":-80,"y":4160,"width":160,"height":160,"color":"6"},
+		{"id":"end","type":"text","text":"**終了**","x":-80,"y":4560,"width":160,"height":160,"color":"1"}
+	],
+	"edges":[
+		{"id":"e-start-inquiry","fromNode":"start","fromSide":"bottom","toNode":"inquiry","toSide":"top"},
+		{"id":"e-inquiry-counseling","fromNode":"inquiry","fromSide":"bottom","toNode":"counseling","toSide":"top","label":"カウンセリング実施"},
+		{"id":"e-counseling-docs","fromNode":"counseling","fromSide":"bottom","toNode":"docs-check","toSide":"top","label":"入会申し込み・書類提出"},
+		{"id":"e-docs-branch","fromNode":"docs-check","fromSide":"bottom","toNode":"docs-branch","toSide":"top"},
+		{"id":"e-branch-reject","fromNode":"docs-branch","fromSide":"right","toNode":"docs-reject","toSide":"top","label":"No"},
+		{"id":"e-reject-back","fromNode":"docs-reject","fromSide":"top","toNode":"docs-check","toSide":"right","label":"再提出"},
+		{"id":"e-branch-register","fromNode":"docs-branch","fromSide":"bottom","toNode":"register","toSide":"top","label":"Yes"},
+		{"id":"e-register-profile","fromNode":"register","fromSide":"bottom","toNode":"profile-input","toSide":"top"},
+		{"id":"e-profile-review","fromNode":"profile-input","fromSide":"bottom","toNode":"profile-review","toSide":"top"},
+		{"id":"e-review-publish","fromNode":"profile-review","fromSide":"bottom","toNode":"publish-approve","toSide":"top"},
+		{"id":"e-publish-end","fromNode":"publish-approve","fromSide":"bottom","toNode":"end","toSide":"top","label":"検索結果に表示開始"}
+	]
+}

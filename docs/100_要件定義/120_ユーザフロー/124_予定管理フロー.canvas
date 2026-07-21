@@ -1,0 +1,67 @@
+{
+	"nodes":[
+		{"id":"leg-title","type":"text","text":"**フローの構成要素**\n","x":-460,"y":-120,"width":920,"height":240},
+		{"id":"leg-start","type":"text","text":"**開始**","x":-440,"y":-60,"width":160,"height":160,"color":"4"},
+		{"id":"leg-end","type":"text","text":"**終了**","x":-260,"y":-60,"width":160,"height":160,"color":"1"},
+		{"id":"leg-screen","type":"text","text":"**画面／モーダル**","x":-80,"y":-60,"width":160,"height":160,"color":"5"},
+		{"id":"leg-branch","type":"text","text":"**分岐**","x":100,"y":-60,"width":160,"height":160,"color":"3"},
+		{"id":"leg-process","type":"text","text":"**処理**","x":280,"y":-60,"width":160,"height":160,"color":"6"},
+
+		{"id":"admin-start","type":"text","text":"**開始（管理者）**","x":-80,"y":440,"width":160,"height":160,"color":"4"},
+		{"id":"admin-calendar","type":"text","text":"**予定管理画面（管理者）**\nカレンダー形式・月表示\n左右矢印で月切替","x":-80,"y":920,"width":160,"height":160,"color":"5"},
+
+		{"id":"admin-daylist","type":"text","text":"**面談一覧画面（管理者）**\nその日実施する面談を\nリスト形式で表示","x":-80,"y":1400,"width":160,"height":160,"color":"5"},
+		{"id":"admin-detail","type":"text","text":"**面談詳細画面（管理者）**\n面談種別／内容／\n次回アクションを確認","x":-80,"y":1880,"width":160,"height":160,"color":"5"},
+
+		{"id":"admin-cancel-confirm","type":"text","text":"**顧客と合意済みか\n（キャンセルしてよいか）**","x":-560,"y":2360,"width":160,"height":160,"color":"3"},
+		{"id":"admin-cancel-process","type":"text","text":"**面談をキャンセルし\nDBに反映**","x":-560,"y":2840,"width":160,"height":160,"color":"6"},
+		{"id":"admin-cancel-end","type":"text","text":"**終了**","x":-560,"y":3320,"width":160,"height":160,"color":"1"},
+
+		{"id":"admin-reschedule-form","type":"text","text":"**日時変更フォーム画面\n（管理者）**","x":-80,"y":2360,"width":160,"height":160,"color":"5"},
+		{"id":"admin-reschedule-process","type":"text","text":"**変更後の日時を\nDBに反映**","x":-80,"y":2840,"width":160,"height":160,"color":"6"},
+
+		{"id":"admin-new-form","type":"text","text":"**面談候補日時の提案画面\n（管理者）**\n第一〜第三希望の\n日時を入力","x":420,"y":1400,"width":160,"height":160,"color":"5"},
+		{"id":"admin-new-send","type":"text","text":"**候補日時を会員へ送信**","x":420,"y":1880,"width":160,"height":160,"color":"6"},
+		{"id":"admin-new-wait","type":"text","text":"**終了**\n（会員からの回答待ち）","x":420,"y":2360,"width":160,"height":160,"color":"1"},
+
+		{"id":"member-start","type":"text","text":"**開始（会員）**","x":900,"y":440,"width":160,"height":160,"color":"4"},
+		{"id":"member-mypage","type":"text","text":"**面談予約画面（会員）**","x":900,"y":920,"width":160,"height":160,"color":"5"},
+		{"id":"member-branch","type":"text","text":"**候補日時が\n届いているか**","x":900,"y":1400,"width":160,"height":160,"color":"3"},
+		{"id":"member-none-end","type":"text","text":"**終了**\n（候補なし・表示のみ）","x":700,"y":1880,"width":160,"height":160,"color":"1"},
+		{"id":"member-select","type":"text","text":"**候補日時選択画面（会員）**","x":1100,"y":1880,"width":160,"height":160,"color":"5"},
+		{"id":"member-reply-process","type":"text","text":"**希望日時を選択して\n管理者へ返信**","x":1100,"y":2360,"width":160,"height":160,"color":"6"},
+		{"id":"member-wait-end","type":"text","text":"**終了**\n（管理者の承認待ち）","x":1100,"y":2840,"width":160,"height":160,"color":"1"},
+
+		{"id":"admin-approve","type":"text","text":"**管理者が承認し\n面談を確定・DBに反映**","x":420,"y":2840,"width":160,"height":160,"color":"6"},
+		{"id":"admin-approve-end","type":"text","text":"**終了**\n（予定管理画面のカレンダーに反映）","x":420,"y":3320,"width":160,"height":160,"color":"1"}
+	],
+	"edges":[
+		{"id":"e-admin-start-calendar","fromNode":"admin-start","fromSide":"bottom","toNode":"admin-calendar","toSide":"top"},
+		{"id":"e-calendar-daylist","fromNode":"admin-calendar","fromSide":"bottom","toNode":"admin-daylist","toSide":"top","label":"日にちを選択する"},
+		{"id":"e-daylist-detail","fromNode":"admin-daylist","fromSide":"bottom","toNode":"admin-detail","toSide":"top","label":"面談をタップする"},
+
+		{"id":"e-detail-cancelconfirm","fromNode":"admin-detail","fromSide":"left","toNode":"admin-cancel-confirm","toSide":"top","label":"キャンセルボタンを押す"},
+		{"id":"e-cancelconfirm-process","fromNode":"admin-cancel-confirm","fromSide":"bottom","toNode":"admin-cancel-process","toSide":"top","label":"Yes（合意済み）"},
+		{"id":"e-cancelconfirm-back","fromNode":"admin-cancel-confirm","fromSide":"right","toNode":"admin-detail","toSide":"left","label":"No（未合意・警告のみ）"},
+		{"id":"e-cancelprocess-end","fromNode":"admin-cancel-process","fromSide":"bottom","toNode":"admin-cancel-end","toSide":"top"},
+
+		{"id":"e-detail-reschedule","fromNode":"admin-detail","fromSide":"bottom","toNode":"admin-reschedule-form","toSide":"top","label":"日時変更ボタンを押す"},
+		{"id":"e-reschedule-process","fromNode":"admin-reschedule-form","fromSide":"bottom","toNode":"admin-reschedule-process","toSide":"top","label":"確定ボタンを押す"},
+		{"id":"e-reschedule-back","fromNode":"admin-reschedule-process","fromSide":"right","toNode":"admin-calendar","toSide":"right","label":"変更内容を反映"},
+
+		{"id":"e-calendar-newform","fromNode":"admin-calendar","fromSide":"right","toNode":"admin-new-form","toSide":"left","label":"面談予約ボタンを押す"},
+		{"id":"e-newform-send","fromNode":"admin-new-form","fromSide":"bottom","toNode":"admin-new-send","toSide":"top"},
+		{"id":"e-send-wait","fromNode":"admin-new-send","fromSide":"bottom","toNode":"admin-new-wait","toSide":"top"},
+
+		{"id":"e-member-start-mypage","fromNode":"member-start","fromSide":"bottom","toNode":"member-mypage","toSide":"top"},
+		{"id":"e-mypage-branch","fromNode":"member-mypage","fromSide":"bottom","toNode":"member-branch","toSide":"top"},
+		{"id":"e-branch-none","fromNode":"member-branch","fromSide":"left","toNode":"member-none-end","toSide":"top","label":"候補なし"},
+		{"id":"e-branch-select","fromNode":"member-branch","fromSide":"right","toNode":"member-select","toSide":"top","label":"候補あり"},
+		{"id":"e-select-reply","fromNode":"member-select","fromSide":"bottom","toNode":"member-reply-process","toSide":"top","label":"希望日時を選択する"},
+		{"id":"e-reply-wait","fromNode":"member-reply-process","fromSide":"bottom","toNode":"member-wait-end","toSide":"top"},
+
+		{"id":"e-send-to-member","fromNode":"admin-new-send","fromSide":"right","toNode":"member-mypage","toSide":"left","label":"候補日時を送信（連携）"},
+		{"id":"e-reply-to-approve","fromNode":"member-reply-process","fromSide":"left","toNode":"admin-approve","toSide":"right","label":"返信内容を管理者へ連携"},
+		{"id":"e-approve-end","fromNode":"admin-approve","fromSide":"bottom","toNode":"admin-approve-end","toSide":"top"}
+	]
+}

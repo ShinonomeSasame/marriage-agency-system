@@ -1,0 +1,34 @@
+{
+	"nodes":[
+		{"id":"142eb2df87eead99","type":"text","text":"**フローの構成要素**\n","x":-460,"y":-120,"width":920,"height":240},
+		{"id":"94cebb4d6f81ba7b","type":"text","text":"**開始**","x":-440,"y":-60,"width":160,"height":160,"color":"4"},
+		{"id":"85d378cfd7e1acfe","type":"text","text":"**終了**","x":-260,"y":-60,"width":160,"height":160,"color":"1"},
+		{"id":"d0ffdc33023bb758","type":"text","text":"**画面／モーダル**","x":-80,"y":-60,"width":160,"height":160,"color":"5"},
+		{"id":"10a394d7009001fe","type":"text","text":"**分岐**","x":100,"y":-60,"width":160,"height":160,"color":"3"},
+		{"id":"6de610e7d096e6bb","type":"text","text":"**処理**","x":280,"y":-60,"width":160,"height":160,"color":"6"},
+		{"id":"9e69bdf1b8440295","type":"text","text":"**開始**","x":-80,"y":440,"width":160,"height":160,"color":"4"},
+		{"id":"2bc8bb437819eda6","type":"text","text":"**ログイン画面**","x":-80,"y":920,"width":160,"height":160,"color":"5"},
+		{"id":"fbcbae4dc25d6696","type":"text","text":"**アカウントの種類がどれか**","x":-80,"y":1400,"width":160,"height":160,"color":"3"},
+		{"id":"7e8273070502224d","type":"text","text":"**管理者トップ画面**","x":-320,"y":1880,"width":160,"height":160,"color":"5"},
+		{"id":"25160c125e69db0a","type":"text","text":"**一般トップ画面**","x":160,"y":1880,"width":160,"height":160,"color":"5"},
+		{"id":"0e95dfbe2eb7e6fd","type":"text","text":"**会員登録画面**","x":400,"y":920,"width":160,"height":160,"color":"5"},
+		{"id":"b5d09341ebd8087b","type":"text","text":"**予定管理画面**","x":-320,"y":2360,"width":160,"height":160,"color":"5"},
+		{"id":"faf540f2490f221c","type":"text","text":"**顧客管理画面**","x":-720,"y":2360,"width":160,"height":160,"color":"5"},
+		{"id":"75f3056596109334","type":"text","text":"**会員検索画面**","x":160,"y":2360,"width":160,"height":160,"color":"5"},
+		{"id":"d14500240f86f59b","type":"text","text":"**面談予約画面**","x":560,"y":2360,"width":160,"height":160,"color":"5"},
+		{"id":"a1a2a3a4a5a6a7a8","type":"text","text":"**マイページ画面**\n（活動状況確認／休会・退会申請）","x":960,"y":2360,"width":160,"height":160,"color":"5"}
+	],
+	"edges":[
+		{"id":"d487607abad89daf","fromNode":"9e69bdf1b8440295","fromSide":"bottom","toNode":"2bc8bb437819eda6","toSide":"top"},
+		{"id":"2b24ed24982e68bf","fromNode":"2bc8bb437819eda6","fromSide":"bottom","toNode":"fbcbae4dc25d6696","toSide":"top","label":"メールアドレスとパスワードを入力する"},
+		{"id":"0dadad3e8b1cc4e7","fromNode":"fbcbae4dc25d6696","fromSide":"bottom","toNode":"7e8273070502224d","toSide":"top","label":"管理者アカウント"},
+		{"id":"53fb9a719c6ea6fa","fromNode":"fbcbae4dc25d6696","fromSide":"bottom","toNode":"25160c125e69db0a","toSide":"top","label":"一般アカウント"},
+		{"id":"121fad2633fb63a5","fromNode":"2bc8bb437819eda6","fromSide":"right","toNode":"0e95dfbe2eb7e6fd","toSide":"left","label":"新規登録ボタンを押す"},
+		{"id":"e92237cb0ec66e25","fromNode":"0e95dfbe2eb7e6fd","fromSide":"top","toNode":"2bc8bb437819eda6","toSide":"top","label":"会員情報を入力して\n確定ボタンを押す\n／戻るボタンを押す"},
+		{"id":"6bf58acb24bd3429","fromNode":"7e8273070502224d","fromSide":"bottom","toNode":"b5d09341ebd8087b","toSide":"top","label":"予定管理タブをタッチ"},
+		{"id":"54411ff38590170a","fromNode":"7e8273070502224d","fromSide":"bottom","toNode":"faf540f2490f221c","toSide":"top","label":"顧客管理タブをタッチ"},
+		{"id":"0548a48e2562bbcd","fromNode":"25160c125e69db0a","fromSide":"bottom","toNode":"75f3056596109334","toSide":"top","label":"会員検索タブをタッチ"},
+		{"id":"b194b827c61fe640","fromNode":"25160c125e69db0a","fromSide":"bottom","toNode":"d14500240f86f59b","toSide":"top","label":"面談予約タブをタッチ"},
+		{"id":"b1a2b3a4b5a6b7a8","fromNode":"25160c125e69db0a","fromSide":"bottom","toNode":"a1a2a3a4a5a6a7a8","toSide":"top","label":"マイページタブをタッチ"}
+	]
+}

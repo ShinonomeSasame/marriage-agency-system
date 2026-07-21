@@ -1,0 +1,45 @@
+{
+	"nodes":[
+		{"id":"leg-title","type":"text","text":"**フローの構成要素**\n","x":-460,"y":-120,"width":920,"height":240},
+		{"id":"leg-start","type":"text","text":"**開始**","x":-440,"y":-60,"width":160,"height":160,"color":"4"},
+		{"id":"leg-end","type":"text","text":"**終了**","x":-260,"y":-60,"width":160,"height":160,"color":"1"},
+		{"id":"leg-screen","type":"text","text":"**画面／モーダル**","x":-80,"y":-60,"width":160,"height":160,"color":"5"},
+		{"id":"leg-branch","type":"text","text":"**分岐**","x":100,"y":-60,"width":160,"height":160,"color":"3"},
+		{"id":"leg-process","type":"text","text":"**処理**","x":280,"y":-60,"width":160,"height":160,"color":"6"},
+
+		{"id":"m-start","type":"text","text":"**開始（会員）**","x":-80,"y":440,"width":160,"height":160,"color":"4"},
+		{"id":"m-search","type":"text","text":"**会員検索画面（会員）**","x":-80,"y":920,"width":160,"height":160,"color":"5"},
+		{"id":"m-condition","type":"text","text":"**検索条件モーダル**\n必須：性別・年齢・地域\n任意：年収・学歴・身長・\n婚歴・子供の有無・喫煙・\n飲酒・趣味","x":-80,"y":1400,"width":160,"height":220,"color":"5"},
+		{"id":"m-result","type":"text","text":"**検索結果一覧（会員）**","x":-80,"y":1720,"width":160,"height":160,"color":"5"},
+		{"id":"m-profile","type":"text","text":"**候補プロフィール詳細**\n名前・地域・年齢・職業・\n趣味・自己PRを表示\n（住所・電話番号は非表示）","x":-80,"y":2200,"width":160,"height":220,"color":"5"},
+		{"id":"m-favorite-process","type":"text","text":"**「気になる」ステータスを\nDBに登録**\n（相手には通知されない／\n管理者のみ閲覧可）","x":-80,"y":2560,"width":160,"height":220,"color":"6"},
+		{"id":"m-favorite-list","type":"text","text":"**気になるリスト画面（会員）**\n登録済みの相手を一覧で確認","x":-80,"y":2960,"width":160,"height":160,"color":"5"},
+		{"id":"m-end","type":"text","text":"**終了**","x":-80,"y":3440,"width":160,"height":160,"color":"1"},
+
+		{"id":"a-start","type":"text","text":"**開始（管理者）**","x":480,"y":440,"width":160,"height":160,"color":"4"},
+		{"id":"a-customerlist","type":"text","text":"**顧客管理画面から\n会員を選択（管理者）**","x":480,"y":920,"width":160,"height":160,"color":"5"},
+		{"id":"a-condition-check","type":"text","text":"**会員の希望条件を確認**\n年齢・地域・年収・NG条件","x":480,"y":1400,"width":160,"height":160,"color":"6"},
+		{"id":"a-proxy-result","type":"text","text":"**代理検索の候補一覧\n（管理者）**","x":480,"y":1880,"width":160,"height":160,"color":"5"},
+		{"id":"a-review","type":"text","text":"**候補精査**\n活動状況（直近のお見合い\n回数・交際状況・自己PR）や\n適合度を比較し紹介対象を決定","x":480,"y":2360,"width":160,"height":220,"color":"6"},
+		{"id":"a-introduce","type":"text","text":"**紹介画面（管理者）**\n会員へ提示する候補・交際中の\n相手を選定し紹介理由を入力\n（住所・電話番号は非表示）","x":480,"y":2760,"width":160,"height":220,"color":"5"},
+		{"id":"a-end","type":"text","text":"**終了**","x":480,"y":3160,"width":160,"height":160,"color":"1"}
+	],
+	"edges":[
+		{"id":"e-mstart-search","fromNode":"m-start","fromSide":"bottom","toNode":"m-search","toSide":"top"},
+		{"id":"e-search-condition","fromNode":"m-search","fromSide":"bottom","toNode":"m-condition","toSide":"top","label":"検索条件ボタンを押す"},
+		{"id":"e-condition-result","fromNode":"m-condition","fromSide":"bottom","toNode":"m-result","toSide":"top","label":"検索ボタンを押す"},
+		{"id":"e-result-profile","fromNode":"m-result","fromSide":"bottom","toNode":"m-profile","toSide":"top","label":"候補をタップする"},
+		{"id":"e-profile-favorite","fromNode":"m-profile","fromSide":"bottom","toNode":"m-favorite-process","toSide":"top","label":"「気になる」ボタンを押す"},
+		{"id":"e-favorite-list","fromNode":"m-favorite-process","fromSide":"bottom","toNode":"m-favorite-list","toSide":"top"},
+		{"id":"e-favorite-end","fromNode":"m-favorite-list","fromSide":"bottom","toNode":"m-end","toSide":"top"},
+
+		{"id":"e-astart-list","fromNode":"a-start","fromSide":"bottom","toNode":"a-customerlist","toSide":"top"},
+		{"id":"e-list-check","fromNode":"a-customerlist","fromSide":"bottom","toNode":"a-condition-check","toSide":"top","label":"代理検索ボタンを押す"},
+		{"id":"e-check-proxyresult","fromNode":"a-condition-check","fromSide":"bottom","toNode":"a-proxy-result","toSide":"top"},
+		{"id":"e-proxyresult-review","fromNode":"a-proxy-result","fromSide":"bottom","toNode":"a-review","toSide":"top","label":"候補を比較する"},
+		{"id":"e-review-introduce","fromNode":"a-review","fromSide":"bottom","toNode":"a-introduce","toSide":"top","label":"紹介対象を決定"},
+		{"id":"e-introduce-end","fromNode":"a-introduce","fromSide":"bottom","toNode":"a-end","toSide":"top","label":"紹介ボタンを押す"},
+
+		{"id":"e-favorite-to-review","fromNode":"m-favorite-process","fromSide":"right","toNode":"a-review","toSide":"left","label":"「気になる」状況を参照（紹介判断に活用）"}
+	]
+}
